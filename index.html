@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="cs"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Umíme změnit počasí · schválení kampaně</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#0b0d10;--panel:#12161a;--panel2:#171c21;--line:#262c33;--ink:#eef1ee;--muted:#9aa3a0;--muted2:#7d8683;
+  --green:#5baf31;--gold:#5baf31;--gold-soft:#9bd57a;--a:#5baf31;--b:#3b8fd6;--c:#e08a2b}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:var(--gold-soft)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);background:radial-gradient(1200px 400px at 20% -10%,rgba(91,175,49,.16),transparent 70%)}
+.top .wrap{padding-top:38px;padding-bottom:26px}
+.kick{font-size:11.5px;letter-spacing:.2em;color:var(--green);font-weight:700}
+h1{font-family:"Bebas Neue",Inter,sans-serif;font-weight:400;font-size:64px;line-height:.95;margin:8px 0 12px;letter-spacing:.01em}
+h2{font-family:"Bebas Neue",Inter,sans-serif;font-weight:400;font-size:38px;line-height:1;margin:56px 0 14px;letter-spacing:.02em}
+h3{font-size:16px;margin:26px 0 10px;letter-spacing:.02em}
+.lead{font-size:17px;max-width:820px;margin:0}
+.stav{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;background:var(--panel);font-size:14px;max-width:820px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.toc a{padding:7px 13px;border:1px solid var(--line);border-radius:30px;text-decoration:none;color:var(--ink);font-size:13px;background:var(--panel)}
+.toc a:hover{border-color:var(--green)}
+.sm{font-size:13.5px;color:var(--muted)}
+.i{font-style:italic}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:8px;font-weight:800;color:#0b0d10;background:var(--a);font-size:17px}
+.ub .badge{background:var(--b)} .uc .badge{background:var(--c)}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.vhead{display:flex;gap:12px;align-items:center}
+.vhead h3{margin:0;font-size:17px}
+.hook{color:var(--muted);font-size:13.5px}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:7px 4px;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.tabs button.on{border-color:var(--green);color:var(--ink);background:rgba(91,175,49,.12)}
+.player{background:#000;border-radius:10px;overflow:hidden;display:flex;justify-content:center}
+.player video{width:100%;height:100%;object-fit:contain;background:#000}
+.player.f16x9{aspect-ratio:16/9}
+.player.f9x16{aspect-ratio:9/16;max-height:640px}
+.player.f9x16 video{width:auto}
+.player.f1x1{aspect-ratio:1/1}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13.5px}
+.meta dt{color:var(--muted2)} .meta dd{margin:0}
+.det{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel2);margin:6px 0}
+.det summary{cursor:pointer;font-size:14px}
+.det img{margin-top:10px;border-radius:8px}
+.tl{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+.kw{font-size:13px;color:var(--muted);margin-top:6px}
+.ok{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:auto;padding-top:8px;font-size:14px}
+.ok.wide{margin-top:16px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px}
+.ok span:not(.bx){margin-right:10px}
+.bx{display:inline-flex}
+.trychtyr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.krok{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.krok span{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--green);color:#0b0d10;font-weight:800;align-items:center;justify-content:center;margin-right:6px;font-size:13px}
+.krok p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel p{margin:6px 0 0}
+.ph{font-weight:700;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.pill.on{border-color:var(--green);color:var(--gold-soft)}
+.rsas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rsa{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.rsa ul{margin:10px 0 0;padding-left:18px}
+.rsa ul.ds{border-top:1px dashed var(--line);padding-top:8px;color:var(--muted);font-size:13.5px}
+.rsa em{font-style:normal;font-size:11px;color:var(--green)}
+ul.dg{padding-left:18px;font-size:14px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pre{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit}
+.pre:hover{border-color:#3a434c}
+.pre.on{border:2px solid var(--green);background:rgba(91,175,49,.10)}
+.rzh{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.pbig{font-size:28px;font-weight:800}.pbig small{font-size:13px;color:var(--muted);font-weight:500}
+.calc{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sliders{display:flex;flex-direction:column;gap:16px}
+.sliders label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.sliders b{color:var(--gold-soft)}
+input[type=range]{width:100%;accent-color:var(--green)}
+select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.out .big{font-size:42px;font-weight:800;line-height:1}.out .big small{font-size:15px;color:var(--muted);font-weight:500}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.grid3 div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.lab{display:block;font-size:11.5px;color:var(--muted2);text-transform:uppercase;letter-spacing:.06em}
+.grid3 b{font-size:17px}
+.kal{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.webrow img{border-radius:10px;border:1px solid var(--line)}
+.webrow ul{margin:0;padding-left:18px}
+.webrow li{margin-bottom:6px}
+.todo{padding-left:22px;font-size:15px}
+.foot{padding:40px 20px 90px;color:var(--muted2);font-size:12.5px}
+@media(max-width:980px){.vgrid,.rsas,.presets{grid-template-columns:1fr}.trychtyr{grid-template-columns:1fr 1fr}.calc,.two{grid-template-columns:1fr}}
+@media(max-width:560px){h1{font-size:46px}h2{font-size:31px}.trychtyr,.grid3{grid-template-columns:1fr 1fr}.kal{grid-template-columns:96px 1fr}.wrap{padding:0 16px}}
+/* počasí: posuvník, bannery, texty */
+.lead2{font-size:15px;color:var(--muted);max-width:820px;margin:8px 0 0}
+.vgrid2{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.player.f1x1{max-height:640px}
+.player.f1x1 video{width:auto}
+.player.f9x16{max-height:680px}
+.cas{display:grid;grid-template-columns:52px 1fr;gap:2px 10px;font-size:13.5px;margin:8px 0 0}
+.cas b{color:var(--gold-soft);font-weight:600}
+.pa{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;cursor:ew-resize;user-select:none;touch-action:pan-y;border:1px solid var(--line)}
+.pa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pa .po{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.pa .ln{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 14px 2px rgba(91,175,49,.85)}
+.pa .hd{position:absolute;top:50%;left:var(--x,50%);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;border:3px solid var(--green);display:flex;align-items:center;justify-content:center;color:#181b1d;font-weight:800;font-size:15px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.pa .ch{position:absolute;top:12px;padding:5px 10px;border-radius:20px;font:700 11px Inter,sans-serif;letter-spacing:.1em;background:rgba(11,13,16,.72);color:#fff}
+.pa .ch.l{left:12px;color:var(--gold-soft)} .pa .ch.r{right:12px}
+.pagrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.bimgs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end}
+.bimgs figure{margin:0}
+.bimgs img{width:100%;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
+.bimgs figcaption{font-size:11.5px;color:var(--muted2);margin-top:4px}
+.bwide{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:10px;align-items:center}
+.bwide img{width:100%;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.txt{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.txt ol,.txt ul{margin:8px 0 0;padding-left:20px}.txt li{margin-bottom:6px}
+.txt .n{font-size:11.5px;color:var(--muted2)}
+.vo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vo .txt p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.vo blockquote{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--green);font-size:14px}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dl a{display:block;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--green)}.dl a small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.url{font:12.5px ui-monospace,Menlo,monospace;color:var(--gold-soft);word-break:break-all}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.grid4 div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.grid4 b{font-size:17px}
+@media(max-width:980px){.vgrid2,.pagrid,.bgrid,.vo,.dl{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
+</style>
+</head><body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kick">FRANTIŠEK DRON · KAMPAŇ PRO MAKLÉŘE · ZIMA 2026/27 · ke schválení</div>
+    <h1>Umíme změnit počasí</h1>
+    <p class="lead">Makléř ví, že je venku hnusně, a natáčení odkládá na jaro. Ukážeme mu na skutečné zakázce, že natočíme i za šediva, světlo doladíme a dům zůstane přesně takový, jaký je.</p>
+    <div class="stav"><b>Nic neběží a nic neutrácí.</b> Videa jsou hotová bez komentáře (jen hudba a titulky), bannery ve dvou motivech a šesti rozměrech. Kampaň v Meta založím jako koncept až po tvých volbách, spustí se jen na tvoje „spusť“. Zaškrtnutí a volba rozpočtu se nám posílají samy.</div>
+    <nav class="toc"><a href="#videa">Videa</a><a href="#posuvnik">Před / po</a><a href="#bannery">Bannery</a><a href="#komentar">Komentář</a><a href="#kampan">Kampaň</a><a href="#rozpocet">Rozpočet</a><a href="#kalendar">Kalendář</a><a href="#na-web">Na náš web</a><a href="#stazeni">Stažení</a><a href="#schvaleni">Co je na tobě</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="videa">
+  <h2>Videa · hlavní 22,4 s ve třech formátech + krátká 15 s</h2>
+  <p class="sm">Podle tvého zadání: začíná nejdelším záběrem přes branku do zahrady, druhý záběr zahrady s titulkem je pryč. Čtverec a výška mají celý záběr 16:9 jako panel bez ořezu, nadpis nad ním a vrstevnice v barvách FD. Hudba melodic hip hop (drop na přechodníku), hlasitost −14 LUFS.</p>
+  <div class="vgrid2">
+    <article class="vcard" id="video-22">
+      <div class="vhead"><span class="badge">22</span><div><h3>Hlavní video · 22,4 s</h3><div class="hook">„Prodáváte teď, ne na jaře“</div></div></div>
+      <div class="tabs" role="tablist" data-v="v22"><button class="on" data-f="16x9" data-src="video/FD_pocasi_sirka_22s.mp4" data-poster="img/FD_pocasi_sirka_22s.jpg">Šířka 16:9</button><button class="" data-f="1x1" data-src="video/FD_pocasi_ctverec_22s.mp4" data-poster="img/FD_pocasi_ctverec_22s.jpg">Čtverec 1:1</button><button class="" data-f="9x16" data-src="video/FD_pocasi_vyska_22s.mp4" data-poster="img/FD_pocasi_vyska_22s.jpg">Výška 9:16</button></div>
+      <div class="player f16x9" data-v="v22"><video controls playsinline preload="none" poster="img/FD_pocasi_sirka_22s.jpg" src="video/FD_pocasi_sirka_22s.mp4"></video></div>
+      <details class="det"><summary>Titulky a pořadí záběrů</summary><div class="cas"><b>0:00</b><span>PRODÁVÁTE TEĎ, NE NA JAŘE <span class=sm>· branka, vstup do zahrady – přechodník přejede šedivý záběr</span></span><b>0:03</b><span>NATOČÍME I ZA ŠEDIVA</span><b>0:06</b><span>SVĚTLO DOLADÍME <span class=sm>· obývák</span></span><b>0:09</b><span>ZE ZIMY JARO NEDĚLÁME <span class=sm>· holé stromy zůstávají</span></span><b>0:11</b><span>NÁBYTEK ZŮSTANE NA MÍSTĚ <span class=sm>· interiér</span></span><b>0:12</b><span>STEJNÝ DŮM, LEPŠÍ DEN</span><b>0:15</b><span>VÍC SVĚTLA V KAŽDÉ MÍSTNOSTI <span class=sm>· chodba</span></span><b>0:17</b><span>ŽÁDNÉ PŘEKVAPENÍ PŘI PROHLÍDCE</span><b>0:19</b><span>LEPŠÍ SVĚTLO. STEJNÁ NEMOVITOST. <span class=sm>· koncová karta · Domluvte si natáčení · logo</span></span></div></details>
+      <div class="ok"><span class="bx" data-k="Video 22 s šířka"></span><span>Šířka OK</span> <span class="bx" data-k="Video 22 s čtverec"></span><span>Čtverec OK</span> <span class="bx" data-k="Video 22 s výška"></span><span>Výška OK</span></div>
+    </article>
+    <article class="vcard" id="video-15">
+      <div class="vhead"><span class="badge">15</span><div><h3>Krátká verze · 15 s</h3><div class="hook">Do Reels a Stories, kde se dokoukává víc krátkých</div></div></div>
+      <div class="player f16x9" data-v="v15"><video controls playsinline preload="none" poster="img/FD_pocasi_sirka_15s.jpg" src="video/FD_pocasi_sirka_15s.mp4"></video></div>
+      <details class="det"><summary>Titulky a pořadí záběrů</summary><div class="cas"><b>0:00</b><span>PRODÁVÁTE TEĎ, NE NA JAŘE <span class=sm>· branka</span></span><b>0:03</b><span>NATOČÍME I ZA ŠEDIVA</span><b>0:05</b><span>SVĚTLO DOLADÍME</span><b>0:07</b><span>STEJNÝ DŮM, LEPŠÍ DEN</span><b>0:09</b><span>VÍC SVĚTLA V KAŽDÉ MÍSTNOSTI</span><b>0:11</b><span>ŽÁDNÉ PŘEKVAPENÍ PŘI PROHLÍDCE</span><b>0:12</b><span>LEPŠÍ SVĚTLO. STEJNÁ NEMOVITOST. <span class=sm>· koncová karta</span></span></div></details>
+      <p class="sm">Bez „ze zimy jaro neděláme“ a bez druhého interiéru. Když ji budeš chtít i na výšku a čtverec, udělám ji stejně jako hlavní.</p>
+      <div class="ok"><span class="bx" data-k="Video 15 s"></span><span>Krátká verze OK</span> <span class="bx" data-k="Video 15 s i na výšku"></span><span>Chci ji i na výšku a čtverec</span></div>
+    </article>
+  </div>
+  <div class="ok wide"><span class="bx" data-k="Hudba"></span><span>Hudba OK</span> <span class="bx" data-k="Koncová karta"></span><span>Koncová karta OK</span> <span class="bx" data-k="Titulky"></span><span>Texty titulků OK</span></div>
+</section>
+
+<section id="posuvnik">
+  <h2>Před / po · posuň si to sám</h2>
+  <p class="sm">Stejné dva snímky jako v bannerech. Vlevo AI úprava světla, vpravo originál z natáčení 26. 11. AI snímek je dorovnaný na originál (odchylka 1,1 px) a zeleň hlídáme, aby nezezelenala víc než ve skutečnosti.</p>
+  <div class="pagrid">
+    <div class="pa" data-x="50"><img src="img/FD_pocasi_A_puvodni.jpg" alt="Originál – zahrada za šedivého dne" loading="lazy"><img class="po" src="img/FD_pocasi_A_upravene.jpg" alt="AI úprava světla – zahrada" loading="lazy"><span class="ch l">● AI ÚPRAVA SVĚTLA</span><span class="ch r">ORIGINÁL</span><span class="ln"></span><span class="hd">⟷</span></div>
+    <div class="pa" data-x="50"><img src="img/FD_pocasi_B_puvodni.jpg" alt="Originál – obývák" loading="lazy"><img class="po" src="img/FD_pocasi_B_upravene.jpg" alt="AI úprava světla – obývák" loading="lazy"><span class="ch l">● AI ÚPRAVA SVĚTLA</span><span class="ch r">ORIGINÁL</span><span class="ln"></span><span class="hd">⟷</span></div>
+  </div>
+</section>
+
+<section id="bannery">
+  <h2>Bannery · 2 motivy × 6 rozměrů</h2>
+  <p class="sm">Přechodník v brandingu FD: bílá čára se zelenou září, kulaté táhlo se zeleným prstencem, štítky „AI ÚPRAVA SVĚTLA“ a „ORIGINÁL“, textový panel s vrstevnicemi. Všechny JPG pod 150 kB. Klikni na banner pro zvětšení.</p>
+  <div class="bgrid">
+
+    <article class="bcard">
+      <div class="vhead"><span class="badge">A</span><div><h3>Zahrada od branky</h3><div class="hook">PRODÁVÁTE TEĎ, NE NA JAŘE · Natočíme i za šediva. Světlo doladíme, dům zůstane stejný.</div></div></div>
+      <div class="bimgs">
+        <figure><img src="grafika/FD_pocasi_A_1080x1080.jpg" alt="Banner A 1080×1080" loading="lazy"><figcaption>1080×1080 · feed</figcaption></figure>
+        <figure><img src="grafika/FD_pocasi_A_1080x1350.jpg" alt="Banner A 1080×1350" loading="lazy"><figcaption>1080×1350 · feed 4:5</figcaption></figure>
+        <figure><img src="grafika/FD_pocasi_A_1080x1920.jpg" alt="Banner A 1080×1920" loading="lazy"><figcaption>1080×1920 · Stories, Reels</figcaption></figure>
+      </div>
+      <div class="bwide">
+        <figure style="margin:0"><img src="grafika/FD_pocasi_A_1200x628.jpg" alt="Banner A 1200×628" loading="lazy"><figcaption class="sm">1200×628 · odkaz, Google</figcaption></figure>
+        <figure style="margin:0"><img src="grafika/FD_pocasi_A_300x250.jpg" alt="Banner A 300×250" loading="lazy" style="max-width:200px"><figcaption class="sm">300×250</figcaption></figure>
+      </div>
+      <figure style="margin:10px 0 0"><img src="grafika/FD_pocasi_A_728x90.jpg" alt="Banner A 728×90" loading="lazy" style="width:100%;border-radius:6px;border:1px solid var(--line);cursor:zoom-in"><figcaption class="sm">728×90 · leaderboard</figcaption></figure>
+      <div class="ok"><span class="bx" data-k="Banner A"></span><span>Banner A schvaluji</span></div>
+    </article>
+    <article class="bcard">
+      <div class="vhead"><span class="badge">B</span><div><h3>Obývák</h3><div class="hook">NATOČÍME I ZA ŠEDIVA · Víc světla v každé místnosti. Nábytek zůstane na místě.</div></div></div>
+      <div class="bimgs">
+        <figure><img src="grafika/FD_pocasi_B_1080x1080.jpg" alt="Banner B 1080×1080" loading="lazy"><figcaption>1080×1080 · feed</figcaption></figure>
+        <figure><img src="grafika/FD_pocasi_B_1080x1350.jpg" alt="Banner B 1080×1350" loading="lazy"><figcaption>1080×1350 · feed 4:5</figcaption></figure>
+        <figure><img src="grafika/FD_pocasi_B_1080x1920.jpg" alt="Banner B 1080×1920" loading="lazy"><figcaption>1080×1920 · Stories, Reels</figcaption></figure>
+      </div>
+      <div class="bwide">
+        <figure style="margin:0"><img src="grafika/FD_pocasi_B_1200x628.jpg" alt="Banner B 1200×628" loading="lazy"><figcaption class="sm">1200×628 · odkaz, Google</figcaption></figure>
+        <figure style="margin:0"><img src="grafika/FD_pocasi_B_300x250.jpg" alt="Banner B 300×250" loading="lazy" style="max-width:200px"><figcaption class="sm">300×250</figcaption></figure>
+      </div>
+      <figure style="margin:10px 0 0"><img src="grafika/FD_pocasi_B_728x90.jpg" alt="Banner B 728×90" loading="lazy" style="width:100%;border-radius:6px;border:1px solid var(--line);cursor:zoom-in"><figcaption class="sm">728×90 · leaderboard</figcaption></figure>
+      <div class="ok"><span class="bx" data-k="Banner B"></span><span>Banner B schvaluji</span></div>
+    </article>
+  </div>
+  <p class="sm">300×250 a 728×90 jsou pro připomínání na Googlu – použijeme je, až to rozpočet Googlu dovolí (teď jsme v prosincovém stropu).</p>
+</section>
+
+<section id="komentar">
+  <h2>Komentář (hlas) · ano, nebo ne?</h2>
+  <p class="sm">Videa teď fungují bez hlasu – na Facebooku a Instagramu se většina videí kouká bez zvuku a titulky nesou sdělení samy. Pokud chceš komentář, máme tři texty z ChatGPT (4. 12.). Namluvení v ElevenLabs stojí kredity, takže generuji až na tvoje ano a s vybraným hlasem. Text pak přizpůsobím novému střihu.</p>
+  <div class="vo">
+    <div class="txt"><b>Bez komentáře</b><p>Jen hudba a titulky, tak jak je to teď.</p><div class="ok"><span class="bx" data-k="Komentář: bez"></span><span>Nechat bez</span></div></div>
+    <div class="txt"><b>A · věcná a klidná</b><blockquote>Nemovitost potřebujete prodávat teď, ne až na jaře.<br>Natočíme vám ji i za šedivého počasí.<br>Upravíme oblohu a světlo, ale zachováme skutečnou podobu nemovitosti i roční období.<br>Takže žádné překvapení při prohlídce.</blockquote><div class="ok"><span class="bx" data-k="Komentář: A"></span><span>Chci A</span></div></div>
+    <div class="txt"><b>B · s nadhledem</b><blockquote>Počasí se nás většinou neptá, kdy máme natáčet.<br>A prodej nemovitosti taky nepočká.<br>Přijedeme, natočíme a šedivý den proměníme ve slunečný.<br>Zimu ale necháme zimou. V lednu vám červenec slibovat nebudeme.</blockquote><div class="ok"><span class="bx" data-k="Komentář: B"></span><span>Chci B</span></div></div>
+    <div class="txt"><b>C · krátká a úderná</b><blockquote>Venku šedivo. Nemovitost ale prodáváte teď.<br>Natočíme ji. Přidáme slunce. Prosvětlíme interiér.<br>Stejný dům. Stejná zahrada. Stejná zima.<br>Jen lepší světlo.</blockquote><div class="ok"><span class="bx" data-k="Komentář: C"></span><span>Chci C</span></div></div>
+  </div>
+</section>
+
+<section id="kampan">
+  <h2>Jak kampaň funguje</h2>
+  <div class="trychtyr">
+    <div class="krok"><span>1</span><b>Makléř scrolluje</b><p>Facebook a Instagram v šedivém prosinci. Video začne šedivým záběrem, přechodník ukáže stejný dům v lepším světle.</p></div>
+    <div class="krok"><span>2</span><b>Klik na web</b><p>frantisekdron.cz/sluzby-reality s UTM, ať víme, že přišel z téhle kampaně.</p></div>
+    <div class="krok"><span>3</span><b>Kontakt</b><p>Telefon, e-mail, WhatsApp nebo formulář. Zdroj poptávky dohledám i v e-mailech.</p></div>
+    <div class="krok"><span>4</span><b>Připomenutí</b><p>Kdo dokoukal aspoň polovinu videa nebo byl na webu, uvidí banner (jen od V2).</p></div>
+  </div>
+  <div class="two">
+    <div class="panel"><div class="ph">Meta · Facebook + Instagram <span class="pill on">hlavní kanál</span></div>
+      <p class="sm"><b>Kampaň</b> „FD | Meta | Počasí makléři“ · cíl Návštěvnost (zobrazení vstupní stránky) – poptávek z Meta je zatím málo na to, aby se podle nich dalo ladit.<br>
+      <b>Sestava 1 – Makléři, video:</b> 15 s do Reels a Stories (9:16), 22,4 s do příspěvků (1:1 a 16:9). Lidé 25–60 let se zájmy a prací kolem realit (realitní makléř, realitní kancelář, realitní zprostředkování, velké realitní sítě, Sreality) – co z toho Meta v ČR ještě nabízí, ověřím při zakládání a pošlu velikost publika. Rozšiřování publika („Advantage+“) vypnuté.<br>
+      <b>Sestava 2 – Připomenutí:</b> zhlédli ≥ 50 % videa nebo navštívili /sluzby-reality za 30 dní → bannery A/B 4:5 a 9:16.<br>
+      <b>Umístění:</b> jen Facebook a Instagram (příspěvky, Reels, Stories). Audience Network a Messenger vyloučené – reklama nepůjde do aplikací a her.</p></div>
+    <div class="panel"><div class="ph">Google Ads <span class="pill">bez navýšení</span></div>
+      <p class="sm">Účet je v prosincovém stropu (190 Kč/den, ~5 800 Kč/měs.), takže tu nic nového nespouštím. Do stávající realitní reklamy ve Vyhledávání jen doplním nadpisy o počasí – rozpočet beze změny, nic nepřipínám, nejvýš 15 nadpisů. YouTube by mělo smysl až od 250 Kč/den, to teď nedává smysl.</p></div>
+  </div>
+
+  <h3>Texty reklam Meta</h3>
+  <div class="two">
+    <div class="txt"><b>Hlavní text</b> <span class="n">(Meta zkouší všechny tři)</span><ol><li>Prodáváte teď, ne na jaře? Natočíme nemovitost i za šedivého dne a světlo doladíme. Dům, zahrada i nábytek zůstanou takové, jaké jsou.</li><li>Šedivo za oknem neznamená šedivé video. Natáčíme celou zimu, světlo doladíme a kupující pak při prohlídce uvidí přesně to, co ve videu.</li><li>Na hezké počasí čekat nemusíte. Stejný dům, lepší den. Realitní video, které natočíme hned, ne až na jaře.</li></ol></div>
+    <div class="txt"><b>Nadpis</b> <span class="n">(do 40 znaků)</span><ul><li>Natočíme i za šediva</li><li>Prodávejte teď, ne na jaře</li><li>Stejný dům, lepší den</li><li>Světlo doladíme, dům zůstane</li></ul>
+      <p class="sm" style="margin-top:10px"><b>Popis:</b> Realitní video · František Dron · <b>Tlačítko:</b> Další informace</p>
+      <p class="sm"><b>Odkaz:</b> <span class="url">https://frantisekdron.cz/sluzby-reality?utm_source=meta&amp;utm_medium=paid_social&amp;utm_campaign=pocasi_makleri&amp;utm_content={{ad.name}}</span></p></div>
+  </div>
+  <div class="ok"><span class="bx" data-k="Texty Meta"></span><span>Texty Meta schvaluji</span></div>
+
+  <h3>Nadpisy a popisy do Googlu (Vyhledávání)</h3>
+  <div class="two">
+    <div class="txt"><b>Nadpisy</b> <span class="n">(do 30 znaků)</span><ul><li>Natočíme i za šediva <span class="n">20</span></li><li>Prodávejte teď, ne na jaře <span class="n">26</span></li><li>Stejný dům, lepší den <span class="n">21</span></li><li>Světlo doladíme <span class="n">15</span></li><li>Realitní video i v zimě <span class="n">23</span></li></ul></div>
+    <div class="txt"><b>Popisy</b> <span class="n">(do 90 znaků)</span><ul><li>Natočíme nemovitost i za šedivého dne. Světlo doladíme, dům zůstane stejný. <span class="n">75</span></li><li>Nečekejte na jaro. Natočíme hned, světlo doladíme a nábytek zůstane na místě. <span class="n">77</span></li></ul></div>
+  </div>
+  <div class="ok"><span class="bx" data-k="Nadpisy Google"></span><span>Nadpisy do Googlu OK</span></div>
+
+  <h3>Měření</h3>
+  <ul class="sm">
+    <li><b>Meta Pixel</b> (dataset frantisekdron) už je na webu – jen s marketingovým souhlasem, událost Lead při poptávce. Návštěvy z reklamy navíc poznáme podle UTM v GA4.</li>
+    <li><b>Google</b> měří kontakty (klik na telefon a e-mail) z Google tagu, jako dosud. Nic nového do webu nepřidávám, aby se nic nepočítalo dvakrát.</li>
+    <li><b>Poptávky e-mailem a WhatsAppem</b> přiřadím ke kampani ručně podle data a textu („viděl jsem video s počasím“).</li>
+  </ul>
+  <div class="ok"><span class="bx" data-k="Cílení a měření"></span><span>Cílení a měření OK</span></div>
+</section>
+
+<section id="rozpocet">
+  <h2>Rozpočet Meta · vyber variantu, nebo si nastav vlastní</h2>
+  <div class="presets" id="presets"></div>
+  <div class="calc">
+    <div class="sliders">
+      <label>Meta (Facebook + Instagram) <b><span id="vm">120</span> Kč/den</b><input type="range" id="rm" min="0" max="400" step="10" value="120"></label>
+      <label>Lokalita <select id="loc"><option value="cr">Celá ČR</option><option value="psk">Praha + Středočeský kraj</option></select></label>
+      <label>Svátky 23. 12.–1. 1. <select id="sv"><option value="pauza">Pauza</option><option value="pul">Poloviční rozpočet</option><option value="bez">Bez přerušení</option></select></label>
+      <p class="sm">Google zůstává na 190 Kč/den beze změny.</p>
+    </div>
+    <div class="out">
+      <div class="big"><span id="mes">3 650</span> Kč<small> / měsíc za Meta</small></div>
+      <div class="grid3">
+        <div><span class="lab">Zobrazení / měs.</span><b id="zo">–</b></div>
+        <div><span class="lab">Zhlédnutí 3 s+</span><b id="zh">–</b></div>
+        <div><span class="lab">Prokliky na web</span><b id="kl">–</b></div>
+        <div><span class="lab">Kontakty / měs.</span><b id="ko">–</b></div>
+        <div><span class="lab">Do konce února</span><b id="cel">–</b></div>
+        <div><span class="lab">Meta + Google / měs.</span><b id="uc">–</b></div>
+      </div>
+      <p class="sm" id="pozn"></p>
+    </div>
+  </div>
+  <p class="sm">Odhady jsou hrubé (cena za 1 000 zobrazení u úzkého publika makléřů 70–140 Kč, proklik 0,4–0,8 %, z prokliku kontakt 1–2,5 %). Skutečná čísla budeme mít po 2 týdnech. Jedna realitní zakázka od 14 900 Kč zaplatí kampaň na několik měsíců.</p>
+</section>
+
+<section id="kalendar">
+  <h2>Kalendář</h2>
+  <div class="kal"><b>po 7. 12.</b><span>Videa, bannery a texty ke schválení (tahle stránka).</span></div><div class="kal"><b>do st 9. 12.</b><span>Tvoje volby: videa, bannery, komentář ano/ne, rozpočet. Pak založím kampaň v Meta jako koncept a připravím nadpisy do Googlu.</span></div><div class="kal"><b>čt 10. 12.</b><span>Předletová kontrola (účet, platba, měření kontaktu) → tvoje „spusť“.</span></div><div class="kal"><b>ne 13. 12.</b><span>Den 3: první kontrola – zobrazuje se to, kde, kdo kliká, přišel kontakt?</span></div><div class="kal"><b>po 21. 12.</b><span>Druhá kontrola a návrh na svátky.</span></div><div class="kal"><b>23. 12.–1. 1.</b><span>Makléři mají volno: pauza, nebo poloviční rozpočet (rozhodneš).</span></div><div class="kal"><b>od po 4. 1.</b><span>Zase naplno. Leden a únor jsou nejšedivější měsíce, kdy makléři natáčení odkládají – hlavní období kampaně.</span></div><div class="kal"><b>každé pondělí</b><span>Krátký report: stav účtu → kontakty → teprve pak zobrazení a prokliky.</span></div><div class="kal"><b>28. 2. 2027</b><span>Konec, vyhodnocení. Tahle stránka se sama smaže.</span></div>
+  <div class="two">
+    <div><h3>Na čem poznáme, že to funguje</h3><ul class="sm">
+      <li>Kontakt od makléře, který o nás předtím nevěděl (hlavní měřítko).</li>
+      <li>Cena za proklik na web pod 15 Kč, dokoukání 15s verze nad 25 %.</li>
+      <li>Komentáře a sdílení u makléřů – reklama, o které se mluví, je zadarmo podruhé.</li></ul></div>
+    <div><h3>Nápady navíc (zdarma)</h3><ul class="sm">
+      <li>Výšku 9:16 dát i jako běžný příspěvek na FB, Instagram a LinkedIn FD.</li>
+      <li>Poslat video osobně makléřům, se kterými už spolupracujeme – „tohle umíme i u vás“.</li>
+      <li>Po schválení dát čistou verzi (bez titulků) na /sluzby-reality jako ukázku.</li></ul></div>
+  </div>
+  <div class="ok"><span class="bx" data-k="Kalendář"></span><span>Kalendář sedí</span></div>
+</section>
+
+<section id="na-web">
+  <h2>Video na frantisekdron.cz</h2>
+  <p class="sm">Tahle schvalovací stránka je na GitHubu, tedy na jiné doméně, se zákazem indexování a sama se 28. 2. smaže. Na hodnocení frantisekdron.cz v Googlu nemá žádný vliv. Hlavní video můžeme po schválení dát i na náš web:</p>
+  <div class="two">
+    <div class="txt"><b>1 · Ukázka v AI sekci (/sluzby-ai)</b><ul>
+      <li>Přidám ho do portfolia AI postprodukce přes administraci (Vimeo).</li>
+      <li>Kód webu se nemění, nic se nenasazuje, titulky ani odkazy stránky se nehnou.</li></ul>
+      <div class="ok"><span class="bx" data-k="Web: AI sekce"></span><span>Dát do AI sekce</span></div></div>
+    <div class="txt"><b>2 · Sezónní lišta na úvodní stránce → mikrosajt</b><ul>
+      <li>Tenký pruh nahoře: „Prodáváte teď, ne na jaře? Natočíme i za šediva → podívejte se“, s křížkem, do 28. 2.</li>
+      <li>Vede na veřejný mikrosajt (jiný než tahle schvalovací stránka): video, posuvník před / po a kontakt.</li>
+      <li>Mikrosajt na naší doméně jako ostatní nabídky, neindexovaný a mimo mapu webu. Reklama může vést rovnou tam.</li>
+      <li>Titulky, nadpisy ani patička webu se nemění. Nasazení jednou na tvoje „nasaď“.</li></ul>
+      <div class="ok"><span class="bx" data-k="Web: lišta + mikrosajt"></span><span>Chci lištu a mikrosajt</span></div></div>
+  </div>
+</section>
+
+<section id="stazeni">
+  <h2>Ke stažení</h2>
+  <div class="dl">
+    <a href="video/FD_pocasi_sirka_22s.mp4" download>Hlavní 22,4 s · šířka 16:9<small>MP4 1920×1080 · 12,5 MB</small></a>
+    <a href="video/FD_pocasi_ctverec_22s.mp4" download>Hlavní 22,4 s · čtverec 1:1<small>MP4 1080×1080 · 7,1 MB</small></a>
+    <a href="video/FD_pocasi_vyska_22s.mp4" download>Hlavní 22,4 s · výška 9:16<small>MP4 1080×1920 · 7,6 MB</small></a>
+    <a href="video/FD_pocasi_sirka_15s.mp4" download>Krátká 15 s · šířka 16:9<small>MP4 1920×1080 · 8,4 MB</small></a>
+    <a href="stahnout/FD_pocasi_grafika.zip" download>Všechny bannery (ZIP)<small>12 × JPG + 12 × PNG · 9,2 MB</small></a>
+  </div>
+  <p class="sm">Videa jsou webové verze (~4 Mb/s). Plné verze mám u sebe a do reklam nahraju ty.</p>
+</section>
+
+<section id="schvaleni">
+  <h2>Co je na tobě</h2>
+  <ol class="todo">
+    <li>Zaškrtnout videa a bannery, které chceš použít (nebo napsat, co změnit).</li>
+    <li>Komentář: bez, nebo A / B / C – a jakým hlasem (ElevenLabs stojí kredity, generuji až po tvém ano).</li>
+    <li>Vybrat rozpočet Meta (V1 / V2 / V3 nebo vlastní posuvníkem).</li>
+    <li>Zkontrolovat reklamní účet Meta FD: platba a ověření – kartu nezadávám, to je tvoje.</li>
+    <li>Video na náš web: AI sekce, lišta s mikrosajtem, obojí, nebo nic.</li>
+    <li>Napsat „spusť“. Předtím projdu předletovou kontrolu a pošlu ti, jestli sedí.</li>
+  </ol>
+  <div class="ok wide"><span class="bx" data-k="Chci spustit Meta"></span><span>Chci spustit Meta (potvrdím v chatu)</span> <span class="bx" data-k="Nadpisy do Googlu"></span><span>Doplnit nadpisy do Googlu</span></div>
+  <p class="sm">Připomínky piš přes tlačítko <b>💬 Komentář</b> vlevo dole (třeba „22 s: v 0:12 jiný záběr“).</p>
+</section>
+</main>
+<div class="lb" id="lb"><img alt=""></div>
+<footer class="wrap foot">František Dron s.r.o. · frantisekdron.cz · +420 723 707 958 · odkaz platí do 28. 2. 2027</footer>
+
+
+<script>
+(function(){
+  // formáty videa
+  document.querySelectorAll('.tabs').forEach(function(t){
+    var v=t.getAttribute('data-v'), pl=document.querySelector('.player[data-v="'+v+'"]'), vid=pl.querySelector('video');
+    t.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){
+      t.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+      var play=!vid.paused; vid.pause();
+      pl.className='player f'+b.getAttribute('data-f'); vid.poster=b.getAttribute('data-poster'); vid.src=b.getAttribute('data-src');
+      if(play){vid.play().catch(function(){})}
+    });});
+  });
+  document.querySelectorAll('video').forEach(function(v){ v.addEventListener('play',function(){ document.querySelectorAll('video').forEach(function(o){ if(o!==v) o.pause(); }); }); });
+  // před / po
+  document.querySelectorAll('.pa').forEach(function(p){
+    var drag=false;
+    function set(e){ var r=p.getBoundingClientRect(), x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*100; p.style.setProperty('--x',Math.max(0,Math.min(100,x))+'%'); }
+    p.addEventListener('pointerdown',function(e){drag=true;set(e);p.setPointerCapture(e.pointerId)});
+    p.addEventListener('pointermove',function(e){if(drag)set(e)});
+    p.addEventListener('pointerup',function(){drag=false});
+    p.addEventListener('pointercancel',function(){drag=false});
+  });
+  // zvětšení banneru
+  var lb=document.getElementById('lb'), li=lb.querySelector('img');
+  document.querySelectorAll('#bannery img').forEach(function(i){ i.addEventListener('click',function(){ li.src=i.src; lb.classList.add('on'); }); });
+  lb.addEventListener('click',function(){ lb.classList.remove('on'); });
+
+  // rozpočet
+  var PRE=[{"id": "V1", "nazev": "Ochutnávka", "m": 70, "kdy": "Jen video makléřům, Praha + Středočeský kraj."}, {"id": "V2", "nazev": "Standard", "m": 120, "kdy": "Video celá ČR + připomenutí bannerem těm, kdo video dokoukali."}, {"id": "V3", "nazev": "Naplno", "m": 200, "kdy": "Víc opakování u makléřů, rychlejší výsledek testu textů."}], TOPIC='fd-nabidky-48c2f0103d78', OFFER='Počasí makléři · schválení kampaně', KEY='fdr:'+location.pathname, G=190;
+  var rm=document.getElementById('rm'), loc=document.getElementById('loc'), sv=document.getElementById('sv'), box=document.getElementById('presets');
+  var st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function fmt(n){return Math.round(n).toLocaleString('cs-CZ').replace(/\u00a0/g,' ')}
+  function tis(n){return n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' tis.':fmt(n)}
+  PRE.forEach(function(p){
+    var b=document.createElement('button'); b.className='pre'; b.setAttribute('data-id',p.id);
+    b.innerHTML='<span class="rzh">'+p.id+' · '+p.nazev+'</span><span class="pbig">'+fmt(p.m*30.4)+' Kč<small>/měs</small></span><span class="sm">'+p.m+' Kč/den na Meta</span><span class="sm i">'+p.kdy+'</span>';
+    b.addEventListener('click',function(){ rm.value=p.m; loc.value=(p.id==='V1'?'psk':'cr'); st.pre=p.id; calc(true); });
+    box.appendChild(b);
+  });
+  var timer=null;
+  function calc(user){
+    var m=+rm.value, mes=m*30.4, cr=loc.value==='cr';
+    document.getElementById('vm').textContent=m; document.getElementById('mes').textContent=fmt(mes);
+    var cpm1=cr?70:85, cpm2=cr?120:140, z1=mes/cpm2*1000, z2=mes/cpm1*1000;
+    var k1=z1*0.004, k2=z2*0.008, c1=k1*0.01, c2=k2*0.025;
+    document.getElementById('zo').textContent=m?tis(z1)+'–'+tis(z2):'–';
+    document.getElementById('zh').textContent=m?tis(z1*0.25)+'–'+tis(z2*0.35):'–';
+    document.getElementById('kl').textContent=m?fmt(k1)+'–'+fmt(k2):'–';
+    document.getElementById('ko').textContent=m?Math.round(c1)+'–'+Math.max(1,Math.round(c2)):'–';
+    // 10. 12. – 28. 2.: 81 dní, svátky 10 dní
+    var dny=81, sva=sv.value, ef=sva==='pauza'?dny-10:(sva==='pul'?dny-5:dny);
+    document.getElementById('cel').textContent=m?fmt(m*ef)+' Kč':'–';
+    document.getElementById('uc').textContent=fmt((G+m)*30.4)+' Kč';
+    document.getElementById('pozn').innerHTML='Celkem za reklamy <b>'+(G+m)+' Kč/den</b> (Google '+G+' + Meta '+m+'). Do konce února = 10. 12. až 28. 2.'+(sva==='pauza'?', o svátcích pauza':(sva==='pul'?', o svátcích polovina':''))+'.';
+    box.querySelectorAll('.pre').forEach(function(b){ var p=PRE.filter(function(x){return x.id===b.getAttribute('data-id')})[0]; b.classList.toggle('on', p.m===m); });
+    if(user){ st.m=m; st.loc=loc.value; st.sv=sv.value; try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){} clearTimeout(timer); timer=setTimeout(send,4000); }
+  }
+  function msg(){ var m=+rm.value, sel=PRE.filter(function(p){return p.m===m})[0];
+    return 'Rozpočet Meta: '+(sel?sel.id+' '+sel.nazev+' · ':'vlastní · ')+m+' Kč/den = '+fmt(m*30.4)+' Kč/měs · '+(loc.value==='cr'?'celá ČR':'Praha + SČK')+' · svátky: '+({pauza:'pauza',pul:'poloviční',bez:'bez přerušení'})[sv.value]; }
+  function send(beacon){ timer=null; var m=msg(); if(m===st.sent) return;
+    var body=JSON.stringify({topic:TOPIC,title:OFFER+' · rozpočet',message:m,tags:['moneybag'],click:location.origin+location.pathname});
+    if(beacon&&navigator.sendBeacon){ if(navigator.sendBeacon('https://ntfy.sh/',body)){st.sent=m;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}} return; }
+    fetch('https://ntfy.sh/',{method:'POST',body:body}).then(function(r){ if(r.ok){st.sent=m;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}} }).catch(function(){});
+  }
+  addEventListener('pagehide',function(){ if(timer){clearTimeout(timer);send(true);} });
+  [rm,loc,sv].forEach(function(el){ el.addEventListener('input',function(){calc(true)}); });
+  if(st.m!=null){ rm.value=st.m; if(st.loc) loc.value=st.loc; if(st.sv) sv.value=st.sv; }
+  calc(false);
+})();
+</script>
+
+<!-- Webová nabídka FrantišekDron: zaškrtnutí v tabulce (posílá se samo) a komentář z plovoucího tlačítka → ntfy,
+     přehrávání videí v okně, konec platnosti. Vyplňuje webkit.feedback(); ty = tykání|vykání. -->
+<style>
+  .webonly{display:inline}.pdfonly{display:none}
+  @media screen{.pg{min-height:0}.pgfoot{margin-top:18px}}
+  .bx input{position:absolute;opacity:0;width:0;height:0}
+  .byty .bx::before{display:none}
+  .bx{position:relative;cursor:pointer}
+  .bx i{width:20px;height:20px;border:1.5px solid var(--gold);border-radius:4px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+  .bx input:checked+i{background:var(--gold)}
+  .bx input:checked+i::after{content:"✓";color:#14180f;font-weight:700;font-size:13px;font-style:normal}
+  .bx input:focus-visible+i{outline:2px solid var(--gold-soft);outline-offset:2px}
+  [data-vimeo] figure,[data-vimeo].ref{cursor:pointer}
+  .vmodal{position:fixed;inset:0;z-index:200;background:rgba(5,8,6,.92);display:none;align-items:center;justify-content:center;padding:20px}
+  .vmodal.on{display:flex}
+  .vmodal .box{position:relative;height:min(86vh,1000px);aspect-ratio:9/16;max-width:94vw}
+  .vmodal iframe{width:100%;height:100%;border:0;border-radius:6px;background:#000}
+  .vmodal .x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);background:#0e1310;color:var(--gold-soft);font-size:18px;cursor:pointer}
+  .cm{position:fixed;inset:0;z-index:150;background:rgba(5,8,6,.78);display:none;align-items:flex-end;justify-content:flex-start;padding:22px}
+  .cm.on{display:flex}
+  .cm .box{position:relative;width:min(440px,100%);background:#131a15;border:1px solid var(--gold);border-radius:10px;padding:18px 20px 16px;margin-bottom:56px;box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
+  .cm h3{font-size:24px;margin:0 0 2px}
+  .cm .x{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer}
+  .cm textarea,.cm input[type=text]{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--ink);font:400 14.5px Inter,sans-serif;padding:11px 13px;margin-top:10px}
+  .cm textarea{min-height:110px;resize:vertical}
+  .cm textarea:focus,.cm input:focus{outline:none;border-color:var(--gold)}
+  .cm .send{margin-top:12px;background:linear-gradient(180deg,#c9ad6e,#a8894b);color:#14180f;border:none;border-radius:40px;padding:11px 22px;font:600 14px Inter,sans-serif;cursor:pointer}
+  .cm .send[disabled]{opacity:.6;cursor:default}
+  .cm .st{display:block;margin-top:8px;font-size:13px;color:var(--green)}
+  .cm .st.err{color:#e08a6a}
+  .cm .note{font-size:11.5px;color:var(--muted2);margin-top:4px}
+  #fbgo{position:fixed;left:22px;bottom:22px;z-index:99;background:#0e1310;color:var(--gold-soft);border:1px solid var(--gold);border-radius:40px;padding:12px 20px;font:600 13.5px Inter,sans-serif;cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.7);text-decoration:none}
+  a#dlpdf{text-decoration:none}
+  .expired{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
+  .expired h1{font-size:40px;margin:18px 0 8px}
+  @media(max-width:860px){.grid2,.cols,.price,.vo,.pair{grid-template-columns:1fr!important;gap:16px!important}.poi .it{grid-template-columns:1fr!important;gap:2px!important}.hero h1{font-size:34px!important}.hero{min-height:560px}.pgfoot{display:none}}
+  @media(max-width:860px){#fbgo{left:12px;bottom:12px;padding:10px 14px}#dlpdf{right:12px!important;bottom:12px!important;padding:10px 14px!important}.cm{padding:12px}}
+</style>
+
+<button id="fbgo" type="button">💬 Komentář</button>
+<div class="cm" id="cm"><div class="box">
+  <button class="x" id="cmx" aria-label="Zavřít">✕</button>
+  <h3>Napiš nám komentář</h3>
+  <div class="note">Zaškrtnutí v tabulce bytů se nám posílá samo. Odkaz platí do 28. 2. 2027.</div>
+  <textarea id="fbtext" placeholder="Dotaz, připomínka, nebo co chceš zkombinovat…"></textarea>
+  <input type="text" id="fbname" placeholder="Jméno nebo telefon (nepovinné)">
+  <button class="send" id="fbsend">Odeslat FrantišekDron</button><span class="st" id="fbst"></span>
+</div></div>
+<div class="vmodal" id="vmodal"><div class="box"><button class="x" id="vx" aria-label="Zavřít">✕</button><iframe id="vfr" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>
+
+<script>
+(function(){
+  var TOPIC='fd-nabidky-48c2f0103d78', OFFER='Počasí makléři · schválení kampaně', EXPIRES='2027-02-28';
+  var KEY='fdn:'+location.pathname, q=new URLSearchParams(location.search), me=q.has('fd');
+  if(new Date()>new Date(EXPIRES+'T00:00:00')){
+    document.body.innerHTML='<div class="expired"><div><div class="eyebrow" style="display:inline-block">FrantišekDron</div><h1>Platnost odkazu skončila</h1><p>Napiš nám a pošleme aktuální nabídku: honza@frantisekdron.cz · +420 723 707 958</p></div></div>';
+    return;
+  }
+  var st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function ping(title,msg,tags){
+    return fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:title,message:msg,tags:tags||[],click:location.origin+location.pathname})});
+  }
+  function dev(){var u=navigator.userAgent;return (/iPhone|iPad/.test(u)?'iPhone/iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'jiné')+(/Mobi/.test(u)?', mobil':'')}
+  // zaškrtávátka — každá změna se nám odešle sama (5 s po posledním kliknutí, při zavření stránky hned)
+  st.ticks=st.ticks||{};
+  var boxes=document.querySelectorAll('.bx[data-k]'), timer=null;
+  boxes.forEach(function(el){
+    var k=el.getAttribute('data-k');
+    el.innerHTML='<input type="checkbox" aria-label="'+k+'"><i></i>';
+    var cb=el.querySelector('input'); cb.checked=!!st.ticks[k];
+    el.addEventListener('click',function(e){ if(e.target!==cb){cb.checked=!cb.checked;} st.ticks[k]=cb.checked; save(); sum(); clearTimeout(timer); timer=setTimeout(sendTicks,5000); });
+  });
+  function ticked(){return Object.keys(st.ticks).filter(function(k){return st.ticks[k]})}
+  function tickMsg(){var t=ticked(); return 'Zaškrtnuto: '+(t.length?t.join(', '):'nic');}
+  function sendTicks(beacon){
+    timer=null; var m=tickMsg(); if(m===st.sentTicks) return;
+    var body=JSON.stringify({topic:TOPIC,title:OFFER+' · zaškrtnutí',message:m,tags:['ballot_box_with_check'],click:location.origin+location.pathname});
+    if(beacon&&navigator.sendBeacon){ if(navigator.sendBeacon('https://ntfy.sh/',body)){st.sentTicks=m;save();} return; }
+    fetch('https://ntfy.sh/',{method:'POST',body:body}).then(function(r){if(r.ok){st.sentTicks=m;save();}}).catch(function(){});
+  }
+  addEventListener('pagehide',function(){ if(timer){clearTimeout(timer);sendTicks(true);} });
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'&&timer){clearTimeout(timer);sendTicks(true);} });
+  function sum(){
+    var t=ticked(), el=document.getElementById('fbsum'); if(!el) return;
+    el.innerHTML=boxes.length?(t.length?'Zaškrtnuto: <b>'+t.join(', ')+'</b>.':'V tabulce zatím nic zaškrtnuté.'):'';
+  }
+  var ta=document.getElementById('fbtext'), nm=document.getElementById('fbname');
+  ta.value=st.text||''; nm.value=st.name||'';
+  ta.addEventListener('input',function(){st.text=ta.value;save()}); nm.addEventListener('input',function(){st.name=nm.value;save()});
+  sum();
+  document.getElementById('fbsend').addEventListener('click',function(){
+    var b=this, s=document.getElementById('fbst'), t=ticked();
+    if(!ta.value.trim()&&!t.length){s.className='st err';s.textContent='Napiš komentář, nebo něco zaškrtni.';return}
+    var msg=(ta.value.trim()?'Komentář: '+ta.value.trim()+'\n':'')+(boxes.length?tickMsg()+'\n':'')+(nm.value.trim()?'Od: '+nm.value.trim():'');
+    b.disabled=true; s.className='st'; s.textContent='Odesílám…'; clearTimeout(timer); timer=null;
+    ping(OFFER+' · komentář klienta',msg.trim(),['speech_balloon']).then(function(r){
+      if(!r.ok) throw 0; s.textContent='Odesláno, díky. Ozveme se.'; st.sent=new Date().toISOString(); st.sentTicks=tickMsg(); save();
+    }).catch(function(){s.className='st err';s.textContent='Nepodařilo se odeslat. Napiš prosím na honza@frantisekdron.cz.'}).finally(function(){b.disabled=false});
+  });
+  var cm=document.getElementById('cm');
+  document.getElementById('fbgo').addEventListener('click',function(){cm.classList.add('on');setTimeout(function(){ta.focus()},50)});
+  document.getElementById('cmx').addEventListener('click',function(){cm.classList.remove('on')});
+  cm.addEventListener('click',function(e){if(e.target===cm)cm.classList.remove('on')});
+  // první otevření (ne u odkazu s ?fd)
+  // Franta 26. 11. 2026: otevření hlásit jen za člověka, ne za roboty (kontroly odkazů v e-mailu, náhledy).
+  // Robot = webdriver/headless/bot v UA, nulové okno, bez jazyků. Člověk = stránka viditelná ≥ 5 s + skutečný pohyb
+  // (posun ≥ 150 px, dotyk, klik, klávesa, aspoň 3 pohyby myši). Teprve pak se pošle „nabídka otevřena · člověk“ se signály.
+  if(!me&&!st.opened){
+    var ua=navigator.userAgent||'', robot=navigator.webdriver||/Headless|bot|crawl|spider|slurp|preview|Lighthouse|PhantomJS|python|curl|wget/i.test(ua)
+      ||!(navigator.languages&&navigator.languages.length)||(window.outerWidth===0&&window.outerHeight===0)||screen.width<200;
+    if(!robot){
+      var t0=Date.now(), vis=0, lastV=document.visibilityState==='visible'?Date.now():0, moves=0, akce='', hotovo=false;
+      var tz=''; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+      function viditelne(){return vis+(lastV?Date.now()-lastV:0)}
+      document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){lastV=Date.now()}else if(lastV){vis+=Date.now()-lastV;lastV=0} });
+      function zkus(co){
+        if(hotovo) return; if(co&&!akce) akce=co;
+        if(!akce||viditelne()<5000) return;
+        hotovo=true; st.opened=1; save();
+        var br=/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/Firefox\//.test(ua)?'Firefox':/CriOS|Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'jiný';
+        ping(OFFER+' · nabídka otevřena · člověk','Někdo otevřel webovou nabídku ('+dev()+', '+br+').\nSignály: '+akce+' · po '+Math.round((Date.now()-t0)/1000)+' s · jazyk '+(navigator.language||'?')+' · pásmo '+(tz||'?')+' · obrazovka '+screen.width+'×'+screen.height,['eyes']).catch(function(){});
+      }
+      addEventListener('scroll',function(){ if((window.scrollY||document.documentElement.scrollTop)>150) zkus('posun stránky'); },{passive:true});
+      addEventListener('touchstart',function(){zkus('dotyk')},{passive:true});
+      addEventListener('click',function(){zkus('klik')});
+      addEventListener('keydown',function(){zkus('klávesa')});
+      addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'&&++moves>=3) zkus('pohyb myši'); },{passive:true});
+      setInterval(function(){zkus('')},1500);
+    }
+  }
+  // videa v okně
+  var vm=document.getElementById('vmodal'), vf=document.getElementById('vfr');
+  function openV(id,h,t){ vf.src='https://player.vimeo.com/video/'+id+'?h='+h+'&autoplay=1&title=0&byline=0&portrait=0'+(t?'#t='+t:''); vm.classList.add('on'); }
+  function closeV(){ vm.classList.remove('on'); vf.src='about:blank'; }
+  document.querySelectorAll('[data-vimeo]').forEach(function(el){
+    el.addEventListener('click',function(e){ e.preventDefault(); openV(el.getAttribute('data-vimeo'),el.getAttribute('data-h'),el.getAttribute('data-t')); });
+  });
+  document.getElementById('vx').addEventListener('click',closeV);
+  vm.addEventListener('click',function(e){if(e.target===vm)closeV()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeV();cm.classList.remove('on')}});
+})();
+</script>
+
+</body></html>
